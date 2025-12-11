@@ -30,7 +30,7 @@ function usage ()
   echo "  -t <0|1|2>         -> tests: 0 = disabled, 1 = compile, 2 = compile and run {0}."
   echo "  -j <INT>           -> nb threads {8}."
   echo "  -k <INT>           -> Max k-mer size (should be a multiple of 32) {256}"
-  echo "  -n                 -> portable x86-64 build {disabled}."
+  echo "  -n                 -> portable build (x86-64/armv8-a, disables native optimizations) {disabled}."
   echo "  -p                 -> install path {./kmindex_install}"
   echo "  -h                 -> show help."
   exit 1

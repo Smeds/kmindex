@@ -5,7 +5,12 @@ set(PROJECT_DESCRIPTION "kmindex")
 
 set(CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake/modules)
 
-option(PORTABLE_BUILD "Generic x86_64 build" OFF)
+# Detect architecture and SIMD capabilities
+include(DetectArchitecture)
+detect_simd_support()
+export_architecture_definitions()
+
+option(PORTABLE_BUILD "Generic portable build (x86-64 or armv8-a)" OFF)
 option(WITH_APP "Compile kmindex cli" ON)
 option(WITH_SERVER "Compile kmindex-server" ON)
 option(WITH_TESTS "Compile tests" OFF)
@@ -39,8 +44,10 @@ target_compile_options(build_type_flags INTERFACE
   $<$<CONFIG:Release>:-O3 -DNDEBUG>
   $<$<CONFIG:Profile>:-O3 -ggdb3 -DNDEBUG -fno-inline>
   $<$<CONFIG:Coverage>:-O0 -g --coverage>
-  $<IF:$<BOOL:${PORTABLE_BUILD}>,-march=x86-64,-march=native>
 )
+
+# Set architecture-specific march flags
+set_architecture_flags(build_type_flags ${PORTABLE_BUILD})
 
 add_library(warning_flags INTERFACE)
 target_compile_options(warning_flags INTERFACE
